@@ -11,6 +11,7 @@
   --link: var(--m-accent);
   --font: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
   --side-w: 17rem;
+  --m-font-size: 1rem; /* the library puts 14px on its wrappers (the paper holds the whole page) */
 }
 :root[data-theme="dark"] {
   --link: color-mix(in srgb, var(--m-seal) 55%, #fff);
@@ -22,9 +23,9 @@
 }
 
 * { box-sizing: border-box; }
-html { font-size: 16px; } /* the library sets 14px on the root, which would shrink every rem below */
+html { font-size: 18px; } /* reading size; the library sets 14px on the root, which would shrink every rem below */
 html, body, #root { height: 100%; margin: 0; }
-body { background: var(--paper); color: var(--m-fg); font: 400 16px/1.8 var(--font); }
+body { background: var(--paper); color: var(--m-fg); font: 400 1rem/1.8 var(--font); }
 ::selection { background: var(--m-seal); color: #fff; }
 a { color: var(--link); text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 2px; }
@@ -83,7 +84,7 @@ h1, h2, h3, h4 { font-family: var(--font); }
 .month { color: var(--muted); font-variant-numeric: tabular-nums; }
 .sidebar li a[aria-current="page"] .month { color: inherit; }
 .month-head { margin: 0.75rem 0 0.15rem; font-size: 0.875rem; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; }
-.badge { margin-left: 0.5rem; padding: 0 0.4rem; font-size: 0.75rem; border: 1px solid currentColor; color: var(--link); border-radius: 2px; white-space: nowrap; }
+.badge { margin-left: 0.5rem; padding: 0 0.4rem; font-size: 0.8125rem; border: 1px solid currentColor; color: var(--link); border-radius: 2px; white-space: nowrap; }
 .sidebar li a[aria-current="page"] .badge { color: inherit; }
 .empty { color: var(--muted); }
 

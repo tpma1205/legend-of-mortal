@@ -37,7 +37,7 @@ typography:
     lineHeight: 1.8
   body:
     fontFamily: "'Noto Serif TC', 'Songti TC', 'PMingLiU', serif"
-    fontSize: "16px"
+    fontSize: "18px"
     fontWeight: 400
     lineHeight: 1.8
   table:
@@ -167,7 +167,7 @@ Ink on warm rice paper with a single cinnabar seal; the dark theme inverts to pa
 - **Display** (900, clamp(1.75rem, 4vw, 2.5rem), 1.3): page h1, balanced wrap, strong ink.
 - **Brand** (900, 1.5rem, letter-spacing 0.12em): header name beside the 活俠 stamp.
 - **Title** (600, 1.0625rem): wiki h3/h4. Section h2 (600, 1.0625rem, letter-spacing 0.1em) is its text followed by a straight 1px hairline that fills the row.
-- **Body** (400, 16px, 1.8): reading text (paragraphs, h3, h4, breadcrumb) in a column of at most 56rem.
+- **Body** (400, 18px, 1.8): reading text (paragraphs, h3, h4, breadcrumb) in a column of at most 56rem.
 - **Table** (400, 1rem, 1.7): table text; header cells 600.
 - **Label** (600, 0.875rem, letter-spacing 0.1em): month and group headings in the timeline sidebar, in muted ink.
 - **Footnote** (400, 0.8125rem, 1.6): footer and portrait caption, in muted ink.
@@ -176,7 +176,7 @@ Ink on warm rice paper with a single cinnabar seal; the dark theme inverts to pa
 ### Named Rules
 **The Tabular Count Rule.** Numbers that index (list numbers, months) use `tabular-nums`.
 
-**The Pinned Root Rule.** The root font size is pinned to 16px because the library sets 14px, which would shrink every rem.
+**The Pinned Root Rule.** The root font size is pinned to 18px (reading comfort) because the library sets 14px, which would shrink every rem. The library also puts `--m-font-size` (14px) on its wrappers, including the paper that holds the whole page, so that token is pinned to 1rem. No text is smaller than 14px.
 
 ## Layout
 
