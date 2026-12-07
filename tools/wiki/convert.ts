@@ -14,7 +14,7 @@ export function kindOf(id: string): WikiKind {
   if (id.startsWith("event/badends/")) return "badend";
   if (id.startsWith("event/achievements")) return "achievement";
   if (id.startsWith("event/pursuit") || id === "people/dream-sweetheart") return "pursuit";
-  if (id.startsWith("event/simple/") || id.startsWith("event/detailed_description/") || id === "event/story-simple-table") return "event";
+  if (id.startsWith("event/simple/") || id.startsWith("event/detailed_description/") || id === "event/story-simple-table" || id.startsWith("event/guide/") || id === "event/guide-list") return "event";
   if (id === "event/pre-game-timeline" || id.startsWith("event/stories/")) return "lore";
   if (id.startsWith("other/guide/") || id.startsWith("system/engagement/") || id === "system/hidden-params" || id === "system/pinball" || id === "system/shop") return "mechanism";
   if (id === "system/develop-list" || id === "system/forge-roadmap") return "forge";
@@ -344,7 +344,7 @@ export function convertPage(id: string, src: string): WikiPage {
     .replace(/\{\{\s*\$frontmatter\.title\s*\}\}/g, title);
   const parts = normalizeTables(withTitle.replace(/<!--[\s\S]*?-->/g, "")).split(/(<table\b[\s\S]*?<\/table>)/i);
   for (const part of parts) {
-    if (/^<table\b/i.test(part)) blocks.push(tableBlock(part));
+    if (/^<table\b/i.test(part)) blocks.push(tableBlock(part.replace(/\[\^\d+\]/g, ""))); // footnote markers, as in text
     else blocks.push(...textBlocks(part));
   }
   // the site prints the page title itself; a first heading that only repeats it is noise

@@ -45,7 +45,9 @@ describe("data/wiki", () => {
 
   it("links to every converted section resolve (only links to sections we skip may dangle)", () => {
     // links that are broken in the wiki itself: the target page does not exist upstream
-    const brokenUpstream = new Set(["event/simple/2-04-1-練功分心", "event/simple/2-10-1-別第早晨", "event/simple/2-10-1-江陵決戰準備"]);
+    const brokenUpstream = new Set(["event/simple/2-04-1-練功分心", "event/simple/2-10-1-別第早晨", "event/simple/2-10-1-江陵決戰準備",
+      // 2026-12: the wiki links to these under the wrong address (the pages are 2-10-2-抵達唐門 and detailed_description/3-12-1-眾人的決策)
+      "event/simple/2-10-1-抵達唐門", "event/simple/3-12-1-眾人的決策"]);
     const converted = new Set(index.pages.map((p) => p.id.split("/").slice(0, 2).join("/")));
     const dangling = index.unresolved.filter((to) => !to.startsWith("@") && !brokenUpstream.has(to) && converted.has(to.split("/").slice(0, 2).join("/")));
     expect(dangling).toEqual([]);

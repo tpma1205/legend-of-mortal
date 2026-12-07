@@ -7,6 +7,8 @@ import { wikiHref } from "./route";
 
 /** the wiki's one-page table of every event by month and period */
 const OVERVIEW = "event/story-simple-table";
+/** the wiki's route guides (時間線攻略, 重點事件攻略), which span several events */
+const GUIDES = "event/guide-list";
 const PERIOD = ["", "上", "中", "下"];
 const MONTH = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二"];
 
@@ -29,6 +31,13 @@ export function TimelineSidebar({ index, activeId }: { index: WikiIndex; activeI
         <p className="overview-link">
           <a href={wikiHref(OVERVIEW)} aria-current={activeId === OVERVIEW ? "page" : undefined}>
             主支線簡易表格
+          </a>
+        </p>
+      )}
+      {index.byId.has(GUIDES) && (
+        <p className="overview-link">
+          <a href={wikiHref(GUIDES)} aria-current={activeId === GUIDES || activeId.startsWith("event/guide/") ? "page" : undefined}>
+            劇情攻略彙總
           </a>
         </p>
       )}

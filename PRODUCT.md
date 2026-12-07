@@ -31,7 +31,7 @@ Desktop only, on a second screen next to the game (phones are not designed for).
 - Source is the 活俠傳 wiki (smilin.net/LoM-wiki, CC BY-NC-SA 4.0): wiki wins on conflicts; this site is non-commercial, credits the wiki on every page, and lists its own edits on the page (see `docs/adr/0001-follow-wiki-license.md`).
 - Only character portraits are shown, linked straight from the wiki's server on the character's own page (never copied into this site), with credit to the game art's owner; no other game or wiki images are used.
 - Terminology is fixed in `GLOSSARY.md` (汗青書 = 結局, 生死簿 = 驟死結局, 風雲史 = 成就).
-- The wiki lags the game: content from the 《崆峒神威》 update (2026-10-15) is not yet in the wiki.
+- The wiki lags the game, though it is catching up: as of the 2026-12-07 sync it has the 《崆峒神威》 update's (2026-10-15) 崆峒 events and 回音 pages, still being filled in.
 
 ## Brand Commitments
 
@@ -39,7 +39,7 @@ Name: 活俠傳攻略 (unofficial). Visual world pinned by the user: Chinese ink
 
 ## Evidence on Hand
 
-Converted wiki data in `data/wiki/` (115 characters, 89 books, 247 events, 54 汗青書 and 105 生死簿 numbers, tables for items and equipment). No screenshots, testimonials or usage data; none should be invented.
+Converted wiki data in `data/wiki/` (151 characters, 97 books, 364 event pages including the wiki's 劇情攻略, 54 汗青書 and 105 生死簿 numbers, tables for items and equipment). No screenshots, testimonials or usage data; none should be invented.
 
 ## Product Principles
 
