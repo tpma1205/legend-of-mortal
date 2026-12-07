@@ -126,6 +126,16 @@ describe("convertPage", () => {
     ]);
   });
 
+  it("drops footnote markers inside tables too", () => {
+    const p = convertPage("people/characters/x", page("<ChTable><ChTr><ChTd isTitle=true>星座</ChTd><ChTd>射手座[^8][^9]</ChTd></ChTr></ChTable>"));
+    expect(p.blocks).toEqual([{ type: "table", rows: [[[[{ text: "星座" }]], [[{ text: "射手座" }]]]] }]);
+  });
+
+  it("files the wiki's route guides (劇情攻略) under events", () => {
+    expect(kindOf("event/guide-list")).toBe("event");
+    expect(kindOf("event/guide/1-04")).toBe("event");
+  });
+
   it("reads ~~strike~~ and ||spoiler|| marks, keeping links inside them", () => {
     const p = convertPage("people/characters/x", page("他是~~渣男~~，關係：||[[唐錚]] (哥哥)||。"));
     expect(p.blocks).toEqual([
