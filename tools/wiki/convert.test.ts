@@ -12,6 +12,17 @@ describe("convertPage", () => {
     expect(p.blocks).toEqual([{ type: "p", text: [{ text: "內文一行。" }] }]);
   });
 
+  it("drops a page's own <script>, <style> and search bar", () => {
+    const bar = '<div class="bd-bar"><input type="text" placeholder="搜尋"><details><summary>跳到</summary><div><a href="#a">1～10</a></div></details><button type="button">清除</button></div>';
+    const script = "<script setup>\n// 註解\nconst a = { b: {} }\n\nfunction f() { return a }\n</script>";
+    const style = "<style>\n.x { color: red; }\n\n.y { top: 0; }\n</style>";
+    const p = convertPage("event/badends/index", page(`前文。\n\n${bar}\n\n後文。\n\n${script}\n\n${style}`));
+    expect(p.blocks).toEqual([
+      { type: "p", text: [{ text: "前文。" }] },
+      { type: "p", text: [{ text: "後文。" }] },
+    ]);
+  });
+
   it("turns wiki links into references", () => {
     const p = convertPage("event/ends/end-1", page("見[[李富貴|四師兄]]與[[唐惟元]]，詳見[武林盟對策](/event/simple/3-12-1-武林盟對策)。"));
     expect(p.blocks[0]).toEqual({

@@ -330,6 +330,10 @@ const normalizeTables = (s: string) =>
     .replace(/<(\/?)ChTr\b[^>]*>/g, "<$1tr>")
     .replace(/<(\/?)ChTd\b[^>]*>/g, "<$1td>");
 
+/** a page's own code and search bar (生死簿列表 has both) only work on the wiki's site */
+const dropPageCode = (s: string) =>
+  s.replace(/^<(script|style)\b[^>]*>[\s\S]*?^<\/\1>/gm, "").replace(/<div class="bd-bar">[\s\S]*?<\/button>\s*<\/div>/g, "");
+
 /** the first character image a character page shows (its portrait); only the path is kept */
 function portraitOf(id: string, body: string): string | undefined {
   if (!id.startsWith("people/characters/")) return undefined;
@@ -342,7 +346,7 @@ export function convertPage(id: string, src: string): WikiPage {
   const withTitle = body
     .replace(/^#\s*\{\{\s*\$frontmatter\.title\s*\}\}.*$/m, "") // the page's own h1 is rendered by the site
     .replace(/\{\{\s*\$frontmatter\.title\s*\}\}/g, title);
-  const parts = normalizeTables(withTitle.replace(/<!--[\s\S]*?-->/g, "")).split(/(<table\b[\s\S]*?<\/table>)/i);
+  const parts = normalizeTables(dropPageCode(withTitle).replace(/<!--[\s\S]*?-->/g, "")).split(/(<table\b[\s\S]*?<\/table>)/i);
   for (const part of parts) {
     if (/^<table\b/i.test(part)) blocks.push(tableBlock(part.replace(/\[\^\d+\]/g, ""))); // footnote markers, as in text
     else blocks.push(...textBlocks(part));
