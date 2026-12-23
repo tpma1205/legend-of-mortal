@@ -23,6 +23,17 @@ describe("convertPage", () => {
     ]);
   });
 
+  it("reads a quote indented under a list item without its > marker", () => {
+    const p = convertPage("people/characters/x", page("- 告示：\n    > 案犯<br>\n    > 白銀千兩\n    >\n    > 府衙\n- 其他"));
+    expect(p.blocks).toEqual([
+      { type: "list", ordered: false, items: [{ depth: 0, text: [{ text: "告示：" }] }] },
+      { type: "p", text: [{ text: "案犯" }] },
+      { type: "p", text: [{ text: "白銀千兩" }] },
+      { type: "p", text: [{ text: "府衙" }] },
+      { type: "list", ordered: false, items: [{ depth: 0, text: [{ text: "其他" }] }] },
+    ]);
+  });
+
   it("turns wiki links into references", () => {
     const p = convertPage("event/ends/end-1", page("見[[李富貴|四師兄]]與[[唐惟元]]，詳見[武林盟對策](/event/simple/3-12-1-武林盟對策)。"));
     expect(p.blocks[0]).toEqual({

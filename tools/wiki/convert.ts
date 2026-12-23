@@ -270,7 +270,7 @@ function textBlocks(chunk: string): Block[] {
         .replace(/\s+$/, "")
         .replace(/^\s*:::\s*(?:details|tip|warning|info|danger|note)?\s*/, "")
         .replace(/\s*:::\s*$/, "")
-        .replace(/^>\s?/, ""),
+        .replace(/^(\s*)>\s?/, "$1"),
     );
     for (let i = 0; i < src.length; i++) {
       const line = src[i];
