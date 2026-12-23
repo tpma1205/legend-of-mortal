@@ -32,6 +32,7 @@ const LEFTOVER: Record<string, RegExp> = {
   "bold marker": /\*\*/,
   "heading marker": /^#{1,6}\s/m,
   "quote marker": /^\s*>/m,
+  "script or css": /addEventListener|querySelector|import \{|var\(--|@media/,
 };
 
 describe("data/wiki", () => {
