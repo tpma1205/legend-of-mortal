@@ -174,6 +174,7 @@ function tableBlock(html: string): Block {
 
 const FENCE = /^\s*```\s*([\w-]*)\s*$/;
 const HR = /^\s*(?:-{3,}|\*{3,})\s*$/;
+const QUOTE = /^\s*>\s?/;
 const PIPE_ROW = /^\s*\|.*\|\s*$/;
 const PIPE_SEP = /^\s*\|?(?:\s*:?-{2,}:?\s*\|)+\s*:?-*:?\s*$/;
 
@@ -269,9 +270,11 @@ function textBlocks(chunk: string): Block[] {
       r.text
         .replace(/\s+$/, "")
         .replace(/^\s*:::\s*(?:details|tip|warning|info|danger|note)?\s*/, "")
-        .replace(/\s*:::\s*$/, "")
-        .replace(/^>\s?/, ""),
+        .replace(/\s*:::\s*$/, ""),
     );
+    // a quote may be indented under a list item; drop its marker but remember the line, so it stays a line of its own
+    const quoted = src.map((l) => QUOTE.test(l));
+    src.forEach((l, i) => (src[i] = l.replace(QUOTE, "")));
     for (let i = 0; i < src.length; i++) {
       const line = src[i];
       const h = line.match(/^(#{1,6})\s+(.*)$/);
@@ -303,7 +306,7 @@ function textBlocks(chunk: string): Block[] {
         lines(li[3]).forEach((l, k) => list.push({ depth, ...(no !== undefined && k === 0 ? { no } : {}), text: l }));
       } else {
         flushList();
-        para.push(line.trim());
+        para.push(quoted[i] ? `<br>${line.trim()}<br>` : line.trim());
       }
     }
     flush();

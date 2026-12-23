@@ -84,6 +84,22 @@ describe("convertPage", () => {
     ]);
   });
 
+  it("drops the marker of a quote indented under a list item, one paragraph per quoted line", () => {
+    const p = convertPage("people/characters/x", page("-   文案：\n    > 「甲」<br>\n    > 「乙」<br>\n\n-   後項\n        >   「丙」"));
+    expect(p.blocks).toEqual([
+      { type: "list", ordered: false, items: [{ depth: 0, text: [{ text: "文案：" }] }] },
+      { type: "p", text: [{ text: "「甲」" }] },
+      { type: "p", text: [{ text: "「乙」" }] },
+      { type: "list", ordered: false, items: [{ depth: 0, text: [{ text: "後項" }] }] },
+      { type: "p", text: [{ text: "「丙」" }] },
+    ]);
+  });
+
+  it("keeps quoted lines apart from each other and from the text around them without a <br>", () => {
+    const p = convertPage("people/characters/x", page("評語：\n> 甲\n    > 乙\n後文"));
+    expect(p.blocks).toEqual(["評語：", "甲", "乙", "後文"].map((text) => ({ type: "p", text: [{ text }] })));
+  });
+
   it("reads the wiki's vue table components as tables", () => {
     const b = convertPage("event/achievements/index", page('<BTable>\n<tr><td :unsortable="true">編號</td><td>成就</td></tr>\n</BTable>\n\n<ChTable><ChTr><ChTd isTitle=true>性別</ChTd><ChTd>女</ChTd></ChTr></ChTable>'));
     expect(b.blocks).toEqual([
