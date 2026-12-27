@@ -32,7 +32,7 @@ export function splitAchievements(overview: WikiPage): { overview: WikiPage; pag
       if (lines.length === 0) continue;
       blocks.push(heading(h), ...lines.map((text): Block => ({ type: "p", text })));
     }
-    pages.push({ id, kind: "achievement", title: `風雲史${no}：${name}`, tags: [], blocks, derivedFrom: overview.id, edits: ["本站整理：wiki 把所有風雲史寫在同一張總表，本頁是本站從該表第 " + no + " 號那一列拆出的獨立頁面，文字未改動。"] });
+    pages.push({ id, kind: "achievement", title: `風雲史${no}：${name}`, tags: [], blocks, derivedFrom: overview.id, edits: [`內容取自 wiki 風雲史總表第 ${no} 號，文字未改動。`] });
     const cells = [...row];
     cells[nameCol] = (row[nameCol] ?? []).map((line) => line.map((r) => ({ ...r, to: r.to ?? id })));
     return cells;

@@ -25,21 +25,21 @@ function activeNav(route: Route, index: WikiIndex | null): string {
 }
 
 const SECTION_BLURB: Record<string, string> = {
-  characters: "按門派分組的人物介紹",
+  characters: "人物介紹，依門派分類",
   books: "秘笈需求、各等級效果與技能表",
-  items: "道具、裝備與煉丹",
-  endings: "汗青書、生死簿與風雲史",
-  pursuit: "夢境心上人的結緣步驟",
+  items: "道具效果與取得方式、裝備與丹藥",
+  endings: "汗青書（結局）、生死簿（驟死結局）、風雲史（成就）",
+  pursuit: "可攻略女角的結緣攻略",
   mechanism: "行動點、能力值、心相、變心夢、對戰與隱藏參數",
-  lore: "開幕前史與五段江湖舊事",
+  lore: "開幕前史年表、五則背景故事",
 };
 
 function Home({ index }: { index: WikiIndex }) {
   return (
     <div className="home">
       <MStamp text="活俠" size={64} seed={21} />
-      <h1>選了這個，會走到哪？</h1>
-      <p>從左側時間軸選一個事件，核對遊戲內的選項與後果；想查人物、秘笈、道具或結局，用上方分區或搜尋。</p>
+      <h1>活俠傳 事件與結局攻略</h1>
+      <p>整理主支線事件、結局達成條件、人物、秘笈與道具資料。事件依時間列於左側，其他資料請由上方選單或搜尋查詢。</p>
       <p className="meta">
         收錄 {index.ofKind("event").length} 個事件、{index.ofKind("character").length} 位人物、{index.ofKind("book").length} 本秘笈、 54 個汗青書、105 個生死簿。
       </p>
@@ -112,7 +112,7 @@ export function App() {
             {index && route.page === "section" && section && (autoOpen ? <WikiPageView page={autoOpen} index={index} /> : (
               <div className="home">
                 <h1>{section.label}</h1>
-                <p>從左側清單選一項查看。共 {sectionPages.length} 項。</p>
+                <p>共 {sectionPages.length} 項，請從左側列表選擇。</p>
               </div>
             ))}
             {index && route.page === "search" && <SearchView index={index} q={route.q} />}
@@ -124,7 +124,7 @@ export function App() {
               <a href="https://smilin.net/LoM-wiki/" target="_blank" rel="noreferrer">
                 smilin.net/LoM-wiki
               </a>
-              （{index?.source?.version ?? "v1.0.3130"}），依 CC BY-NC-SA 4.0 授權；本站非官方、非商業；人物立繪為遊戲美術 © Paras Games，直接引用自 wiki，未複製存放於本站。
+              （{index?.source?.version ?? "v1.0.3130"}），依 CC BY-NC-SA 4.0 授權。本站為非官方、非商業網站。人物立繪 © Paras Games，圖片連結自活俠傳 wiki。
             </p>
           </footer>
         </div>
