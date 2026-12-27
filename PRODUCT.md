@@ -39,7 +39,7 @@ Name: 活俠傳攻略 (unofficial). Visual world pinned by the user: Chinese ink
 
 ## Evidence on Hand
 
-Converted wiki data in `data/wiki/` (151 characters, 97 books, 386 event pages including the wiki's 劇情攻略, 54 汗青書 and 105 生死簿 numbers, tables for items and equipment). No screenshots, testimonials or usage data; none should be invented.
+Converted wiki data in `data/wiki/` (151 characters, 97 books, 369 event pages plus the wiki's 劇情攻略, 66 汗青書 and 122 生死簿 numbers, tables for items and equipment). No screenshots, testimonials or usage data; none should be invented.
 
 ## Product Principles
 
