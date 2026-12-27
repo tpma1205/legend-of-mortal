@@ -45,7 +45,7 @@ function Styled({ run, children }: { run: Inline; children: ReactNode }) {
   if (run.strike) out = <s>{out}</s>;
   if (run.spoiler) {
     out = (
-      <span className="spoiler" tabIndex={0} title="點一下或移上去看">
+      <span className="spoiler" tabIndex={0} title="劇透，點擊或滑鼠移入顯示">
         {out}
       </span>
     );
@@ -246,7 +246,7 @@ export function WikiPageView({ page, index }: { page: WikiPage; index: WikiIndex
               <li key={e}>{e}</li>
             ))}
           </ul>
-          <p className="meta">此頁依 CC BY-NC-SA 4.0 衍生自活俠傳 wiki 原頁，上述為與原頁不同之處。</p>
+          <p className="meta">本頁改作自活俠傳 wiki，依 CC BY-NC-SA 4.0 授權，修改處如上。</p>
         </MCard>
       )}
       <p className="meta origin">

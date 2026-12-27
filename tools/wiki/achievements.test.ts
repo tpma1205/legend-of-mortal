@@ -35,8 +35,8 @@ describe("splitAchievements", () => {
     expect(heads(pages[1])).toEqual(["解鎖條件", "備註"]);
   });
 
-  it("says on the page that this site split it out of the wiki's table", () => {
-    expect(pages[0].edits?.[0]).toMatch(/本站/);
+  it("says on the page which row of the wiki's table it was taken from", () => {
+    expect(pages[0].edits?.[0]).toMatch(/風雲史總表第 \d+ 號/);
   });
 
   it("remembers which wiki page it came from, since the wiki has none of its own", () => {
