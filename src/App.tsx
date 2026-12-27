@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { MBackTop, MConfigProvider, MEmpty, MLoading, MReadingStroke, MRicePaper, MSealColophon, MStamp } from "@shuimo-design/react";
 import { loadWiki } from "./guide/wikiData";
 import type { WikiIndex } from "./guide/wikiIndex";
+import { countEntries } from "./guide/counts";
 import { entryForPageId } from "./guide/endingList";
 import { Header } from "./ui/Header";
 import { TimelineSidebar } from "./ui/TimelineSidebar";
@@ -35,13 +36,14 @@ const SECTION_BLURB: Record<string, string> = {
 };
 
 function Home({ index }: { index: WikiIndex }) {
+  const counts = countEntries(index);
   return (
     <div className="home">
       <MStamp text="活俠" size={64} seed={21} />
       <h1>活俠傳 事件與結局攻略</h1>
       <p>整理主支線事件、結局達成條件、人物、秘笈與道具資料。事件依時間列於左側，其他資料請由上方選單或搜尋查詢。</p>
       <p className="meta">
-        收錄 {index.ofKind("event").length} 個事件、{index.ofKind("character").length} 位人物、{index.ofKind("book").length} 本秘笈、 54 個汗青書、105 個生死簿。
+        收錄 {counts.events} 個事件、{counts.characters} 位人物、{counts.books} 本秘笈、{counts.endings} 個汗青書、{counts.badends} 個生死簿。
       </p>
       <ul className="entries">
         {SECTIONS.map((s) => (
